@@ -21,8 +21,8 @@
 	
 		<jackson-2-bom.version>2.23.1</jackson-2-bom.version>
 		<jackson-bom.version>3.3.1</jackson-bom.version>
-		<netty.version>4.2.22.Final</netty.version>
-		<selenium.version>4.55.0</selenium.version></properties>
+		<selenium.version>4.55.0</selenium.version>
+		<netty.version>4.2.22.Final</netty.version></properties>
 	<dependencies>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
