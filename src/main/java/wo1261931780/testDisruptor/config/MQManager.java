@@ -9,7 +9,7 @@ import org.springframework.context.annotation.Configuration;
 import wo1261931780.testDisruptor.factory.HelloEventFactory;
 import wo1261931780.testDisruptor.model.MessageModel;
 
-import java.util.concurrent.ExecutorService;
+import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.Executors;
 
 /**
@@ -37,7 +37,7 @@ public class MQManager {
 	@Bean("messageModel")
 	public RingBuffer<MessageModel> messageModelRingBuffer() {
 		// 定义用于事件处理的线程池， Disruptor通过java.util.concurrent.ExecutorService提供的线程来触发consumer的事件处理
-		ExecutorService executor = Executors.newFixedThreadPool(2);
+		ThreadFactory threadFactory = Executors.defaultThreadFactory();
 
 		// 指定事件工厂
 		HelloEventFactory factory = new HelloEventFactory();
@@ -46,7 +46,7 @@ public class MQManager {
 		int bufferSize = 1024 * 256;
 
 		// 单线程模式，获取额外的性能
-		Disruptor<MessageModel> disruptor = new Disruptor<>(factory, bufferSize, executor,
+		Disruptor<MessageModel> disruptor = new Disruptor<>(factory, bufferSize, threadFactory,
 				ProducerType.SINGLE, new BlockingWaitStrategy());
 
 		// 设置事件业务处理器---消费者

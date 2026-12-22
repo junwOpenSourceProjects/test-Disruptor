@@ -30,3 +30,5 @@ target/
 .idea/
 *.iml
 Thumbs.db
+*.pid
+dependency-reduced-pom.xml
