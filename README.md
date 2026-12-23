@@ -10,8 +10,8 @@ Disruptor 是英国外汇交易公司 LMAX 开发的一个高性能队列，研�
 
 ## 技术栈
 
-- Java 17
-- Spring Boot 3.1.5
+- Java 25
+- Spring Boot 4.2.1
 - Disruptor 3.4.4
 - Netty 4.1.86.Final（服务器层）
 - Lombok
